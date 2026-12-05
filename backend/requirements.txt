@@ -1,0 +1,5 @@
+anthropic>=0.125
+fastapi>=0.128
+uvicorn[standard]
+pytest
+httpx
