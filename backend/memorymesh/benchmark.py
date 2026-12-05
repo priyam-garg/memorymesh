@@ -173,7 +173,7 @@ def _eq(a: Optional[str], b: Optional[str]) -> bool:
 
 def run_once(seed: int) -> dict:
     stream = generate(seed)
-    mesh, naive = MemoryMesh(), Naive()
+    mesh, naive = MemoryMesh(use_llm=False), Naive()
     rows = []
     for st in stream:
         key = (st["subject"], st["predicate"], st["context"])

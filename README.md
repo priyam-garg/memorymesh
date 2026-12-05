@@ -25,6 +25,21 @@ Python 3.10, so it is automatically flagged **STALE**.
 - **Context.** prod and staging facts can both be true at once.
 - **Dependencies.** Each fact can name what it `requires`, and a replacement updates everything that depends on it.
 
+## Where Claude decides (and where rules don't)
+Rules decide the clear cases instantly and for free. "3.10" vs "3.12" is obviously a conflict, so Claude
+is never called. **Claude judges only when the wording is ambiguous**, which is exactly where string rules break:
+
+| Case | Rules alone | Claude |
+|---|---|---|
+| "payments team lead" → "**former** payments team lead" | MODIFY ✗ | **CONTRADICTS** → REPLACE |
+| "3.12" → "3.12.1" | conflict ✗ | **REFINES** → MODIFY |
+| "ubuntu 22.04" vs "ubuntu 22.04 LTS" | refinement | **SAME** → corroborate |
+| Lib Y "needs Python 3.10 **or later**", Server A moves to 3.12 | STALE ✗ | **SATISFIED** → VERIFIED |
+
+Every Claude verdict appears in the decision feed and the Why chain with its reasoning, plus **what rules
+alone would have said**. Verdicts are cached. Without credentials it falls back to the rules, and the
+benchmark runs rules-only so it stays reproducible.
+
 ## Benchmark (open the **Benchmark** tab, or `http://localhost:5173/#bench`)
 A seeded generator builds a ground-truth world (6 entities, 8 attributes that change over time, 5 dependent
 facts). It emits about 49 statements per run, including about 10 deliberately false claims: stale echoes,
@@ -75,7 +90,8 @@ Tests: `cd backend && ../.venv/bin/pytest -q tests`
 
 ## 3-minute demo script
 1. **Next step** ×3: NEW, NEW (dependent), DUPLICATE. Point at the confidence rising.
-2. **Next step** ×2: Alice, then the **migration**. REPLACE: 3.10 turns grey (historical) and Lib X turns amber (STALE cascade).
+2. **Next step** ×3: Alice, Bob, then the **migration**. REPLACE: 3.10 turns grey (historical) and Lib X turns amber (STALE). Lib Y "needs 3.10 or later", and Claude **verifies** it still works ("rules alone: STALE ✗").
+2b. **Next step**: "Bob is now the *former* payments team lead." Rules would call it a refinement. Claude says CONTRADICTS, so it becomes REPLACE. Point at "rules alone would be wrong".
 3. **Next step**: the weak email is REJECTED (red ×), with the reason in the feed.
 4. **Next step** ×2: staging COEXISTS, and Alice's role is MODIFIED.
 5. Ask **"What Python version does Server A run?"**. MemoryMesh says 3.12 and warns about Lib X. The naive memory returns 3.10 *and* 3.12.

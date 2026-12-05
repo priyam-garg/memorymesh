@@ -16,7 +16,10 @@ export interface Graph { nodes: GNode[]; links: GLink[]; as_of: string }
 export interface MemEvent {
   seq: number; ts: string; action: string; fact_id: string; label: string; subject: string
   statement: string; source: string; confidence: number; related: string[]; reason: string
+  judge?: Judge | null
 }
+
+export interface Judge { by: 'claude'; verdict: string; reasoning: string; rules_verdict: string; agrees: boolean }
 
 export interface DemoInfo { step: number; total: number; next: { title: string; text: string; source: string; expect: string } | null }
 
@@ -56,7 +59,7 @@ export const STATUS_COLOR: Record<string, string> = {
 
 export const ACTION_COLOR: Record<string, string> = {
   NEW: '#38bdf8', DUPLICATE: '#2dd4bf', REPLACE: '#fb923c', MODIFY: '#a78bfa',
-  COEXIST: '#22d3ee', REJECT: '#ef4444', STALE: '#f59e0b',
+  COEXIST: '#22d3ee', REJECT: '#ef4444', STALE: '#f59e0b', VERIFIED: '#4ade80',
 }
 
 export const LINK_COLOR: Record<string, string> = {

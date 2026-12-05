@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import GraphView from './GraphView'
 import Benchmark from './Benchmark'
 import Why from './Why'
+import JudgeNote from './JudgeNote'
 import {
   ACTION_COLOR, STATUS_COLOR, api,
   type AppState, type DemoInfo, type Fact, type MemEvent, type QueryResult,
@@ -182,6 +183,7 @@ function EventCard({ e, onSelect, fresh }: { e: MemEvent; onSelect: (id: string)
       </div>
       <div className="event-stmt">“{e.statement}” <span className="src">— {e.source}</span></div>
       <div className="event-reason">{e.reason}</div>
+      {e.judge && <JudgeNote judge={e.judge} />}
     </div>
   )
 }

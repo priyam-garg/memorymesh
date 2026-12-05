@@ -96,7 +96,7 @@ def answer(mesh: MemoryMesh, question: str, as_of: Optional[str] = None) -> dict
     }
 
 
-def naive_answer(mesh: MemoryMesh, question: str, k: int = 4) -> dict:
+def naive_answer(mesh: MemoryMesh, question: str, k: int = 5) -> dict:
     """What a store→retrieve→generate memory does: top-k similar raw statements, no time, no trust, no conflicts."""
     q = _toks(question)
     ranked = sorted(mesh.raw_log, key=lambda r: -_score(q, r["text"]))

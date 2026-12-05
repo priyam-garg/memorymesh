@@ -41,7 +41,7 @@ def why(mesh: MemoryMesh, fid: str) -> dict:
                     "seq": e["seq"], "action": e["action"], "fact_id": e["fact_id"], "label": e["label"],
                     "subject": e["subject"], "source": e["source"], "trust": mesh.trust(e["source"]),
                     "statement": e["statement"], "reason": e["reason"], "confidence": e["confidence"],
-                    "on_path": e["fact_id"] in ids,
+                    "on_path": e["fact_id"] in ids, "judge": e.get("judge"),
                 })
         best: Dict[str, float] = {}
         for ev in f.evidence:

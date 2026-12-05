@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react'
-import { ACTION_COLOR, STATUS_COLOR, type Fact } from './api'
+import { ACTION_COLOR, STATUS_COLOR, type Fact, type Judge } from './api'
+import JudgeNote from './JudgeNote'
 
 interface Step {
   seq: number; action: string; fact_id: string; label: string; subject: string; source: string
   trust: number; statement: string; reason: string; confidence: number; on_path: boolean
+  judge?: Judge | null
 }
 interface Chain {
   fact: Fact
@@ -47,6 +49,7 @@ export default function Why({ ids, onClose, onSelect }: { ids: string[]; onClose
                     </div>
                     <div className="quote">“{s.statement}”</div>
                     <div className="event-reason">{s.reason}</div>
+                    {s.judge && <JudgeNote judge={s.judge} />}
                   </div>
                 </li>
               ))}
